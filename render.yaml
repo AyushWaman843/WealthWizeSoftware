@@ -1,6 +1,7 @@
 services:
+  # Backend Web Service
   - type: web
-    name: finplan-backend
+    name: wealthwize-backend
     env: node
     rootDir: server
     buildCommand: npm install && npm run build
@@ -10,3 +11,21 @@ services:
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false
+
+  # Frontend Static Site
+  - type: static
+    name: wealthwize-frontend
+    env: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: wealthwize-backend
+          property: host
