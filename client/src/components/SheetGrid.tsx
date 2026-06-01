@@ -181,9 +181,8 @@ export default function SheetGrid({
       }
     });
 
-    // Now for each header group, find the extent of its section (until next header or end of data in that column range)
+    // Find each header group, find the extent of its section (until next header or end of data in that column range)
     const bounds: GroupBounds[] = [];
-    const allRows = [...new Set(cells.map(c => c.row))].sort((a, b) => a - b);
 
     headerGroups.forEach(group => {
       const { row: startRow, minCol, maxCol } = group;
@@ -645,15 +644,13 @@ export default function SheetGrid({
                 width: rowNumberWidth, height: DEFAULT_ROW_HEIGHT,
               }} />
               {Array.from({ length: totalCols }).map((_, colIndex) => (
-                <th key={colIndex} style={{
-                  position: 'sticky', top: 0, zIndex: 20,
-                  backgroundColor: '#e2e8f0', border: '1px solid #cbd5e1',
-                  height: DEFAULT_ROW_HEIGHT, textAlign: 'center',
-                  fontSize: 11, fontWeight: 600, color: '#64748b',
-                  userSelect: 'none',
-                  // need relative positioning for the resize handle
-                  position: 'sticky',
-                }}>
+                <th key={colIndex}                   style={{
+                    position: 'sticky', top: 0, zIndex: 20,
+                    backgroundColor: '#e2e8f0', border: '1px solid #cbd5e1',
+                    height: DEFAULT_ROW_HEIGHT, textAlign: 'center',
+                    fontSize: 11, fontWeight: 600, color: '#64748b',
+                    userSelect: 'none',
+                  }}>
                   <div style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {getColLetter(colIndex)}
                     {/* Column resize handle */}
@@ -683,8 +680,6 @@ export default function SheetGrid({
                     textAlign: 'center', fontSize: 11, fontWeight: 600,
                     color: rowHasCells ? '#475569' : '#cbd5e1',
                     userSelect: 'none', width: rowNumberWidth,
-                    // relative for handle
-                    position: 'relative' as any,
                   }}>
                     {rowNum}
                     {/* Row resize handle */}
@@ -766,15 +761,15 @@ export default function SheetGrid({
                     }
                     
                     // Handle subsection headers
-                    if (cell.subSectionHeader && cell.label !== '') {
+                    if (cell.subSectionHeader && cell.label) {
                       if ((cell.label.includes('Income') || cell.label.includes('Earned')) && cell.col === 0) {
                         colSpan = 2; // Span cols 0-1
                       } else if ((cell.label.includes('Expenses') || cell.label.includes('Fixed') || cell.label.includes('Variable')) && cell.col === 3) {
                         colSpan = 2; // Span cols 3-4
                       }
-                    } else if (cell.subSectionHeader && cell.label === '' && 
-                      ((cell.col === 1 && cells.find(c => c.row === cell.row && c.col === 0 && c.subSectionHeader && c.label !== '')) ||
-                       (cell.col === 4 && cells.find(c => c.row === cell.row && c.col === 3 && c.subSectionHeader && c.label !== '')))) {
+                    } else if (cell.subSectionHeader && !cell.label && 
+                      ((cell.col === 1 && cells.find(c => c.row === cell.row && c.col === 0 && c.subSectionHeader && c.label)) ||
+                       (cell.col === 4 && cells.find(c => c.row === cell.row && c.col === 3 && c.subSectionHeader && c.label)))) {
                       // This is an empty subsection header cell next to a spanning one, skip it
                       shouldSkip = true;
                     }

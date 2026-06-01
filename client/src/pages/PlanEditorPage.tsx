@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { usePlan } from '../hooks/usePlan';
-import { useRealtimeSync, type RemoteCursor } from '../hooks/useRealtimeSync';
+import { useRealtimeSync } from '../hooks/useRealtimeSync';
 import { templateSchema } from '../lib/templateSchema';
 import { recalculateSheet, AllSheetData } from '../lib/formulas';
 import SheetTabs from '../components/SheetTabs';
