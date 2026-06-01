@@ -16,6 +16,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const initialized = useRef(false);
+  const isCheckingRef = useRef(false);
 
   useEffect(() => {
     if (initialized.current) return;
@@ -39,7 +40,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   async function checkUser() {
+    if (isCheckingRef.current) {
+      console.log('⏳ Auth check already in progress, skipping duplicate call');
+      return;
+    }
+
     try {
+      isCheckingRef.current = true;
       console.log('🔍 Checking user session...');
       
       const { data: { session } } = await supabase.auth.getSession();
@@ -75,6 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error('❌ Error:', error);
       setUser(null);
     } finally {
+      isCheckingRef.current = false;
       setLoading(false);
     }
   }
