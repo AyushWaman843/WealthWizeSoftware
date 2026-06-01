@@ -1,3 +1,5 @@
+import { Request } from 'express';
+
 export interface Profile {
   id: string;
   email: string;
